@@ -1,21 +1,53 @@
 # 📚 Sistema de Gerenciamento de Biblioteca (MySQL)
 
-Este projeto é um banco de dados básico relacional criado para simular o funcionamento de uma biblioteca.
+Banco de dados relacional que simula uma biblioteca: acervo, usuários e empréstimos.
 
 ## 🛠️ Tecnologias Utilizadas
 - **MySQL** (Banco de Dados)
 - **MySQL Workbench** (Ferramenta de modelagem e execução)
 
 ## 🗂️ Estrutura do Banco
-O banco possui duas tabelas principais:
-- `autores`: Armazena o nome e a nacionalidade dos autores.
-- `livros`: Armazena o título, ano de publicação e o ID do autor (Chave Estrangeira).
+
+```mermaid
+erDiagram
+    autores ||--o{ livros : escreve
+    livros ||--o{ emprestimos : tem
+    usuarios ||--o{ emprestimos : faz
+
+    autores {
+        int id PK
+        varchar nome
+        varchar nacionalidade
+    }
+    livros {
+        int id PK
+        varchar titulo
+        int ano_publicacao
+        int autor_id FK
+        boolean disponivel
+    }
+    usuarios {
+        int id PK
+        varchar nome
+        varchar email UK
+    }
+    emprestimos {
+        int id PK
+        int livro_id FK
+        int usuario_id FK
+        date data_emprestimo
+        date data_prevista
+        date data_devolucao
+    }
+```
 
 ## 🧠 Habilidades Aplicadas
-- Criação de banco de dados e tabelas (`CREATE DATABASE`, `CREATE TABLE`).
-- Definição de Chaves Primárias (`PRIMARY KEY`) e Estrangeiras (`FOREIGN KEY`) para garantir a integridade referencial.
-- Inserção de dados (`INSERT INTO`).
-- Consultas relacionais utilizando `JOIN` para cruzar dados de autores e livros.
+- Criação de banco de dados e tabelas com `PRIMARY KEY`, `FOREIGN KEY` e `UNIQUE`.
+- CRUD: `INSERT`, `SELECT`, `UPDATE` (devolução) e `DELETE`.
+- Transações (`START TRANSACTION` / `COMMIT`) para o empréstimo e o status do livro mudarem juntos.
+- Consultas com `JOIN`, `LEFT JOIN`, `WHERE`, `ORDER BY`, `GROUP BY` e `COUNT`.
 
 ## 💻 Como executar
-Basta abrir o arquivo `schema_biblioteca.sql` no seu MySQL Workbench e executar o script completo.
+Abra o arquivo `schema_biblioteca.sql` no MySQL Workbench e execute o script completo.
+
+Para rodar de novo, apague antes o banco de exemplo (`DROP DATABASE biblioteca;`), senão os dados são duplicados.
